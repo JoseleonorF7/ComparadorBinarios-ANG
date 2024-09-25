@@ -1,0 +1,25 @@
+<div>
+    <label for="binaryA">Binary A:</label>
+    <input type="text" id="binaryA" [(ngModel)]="binaryA">
+  
+    <label for="binaryB">Binary B:</label>
+    <input type="text" id="binaryB" [(ngModel)]="binaryB">
+  
+    <button (click)="compare()">Compare</button>
+  
+    <!-- Mostrar el mensaje de error si existe -->
+    <div *ngIf="errorMessage" class="alert alert-danger">
+      {{ errorMessage }}
+    </div>
+  
+    <div *ngIf="differingPositions.length > 0 && !errorMessage">
+      <p><strong>Binary A:</strong></p>
+      <pre><span [innerHTML]="markedBinaryA"></span></pre>
+  
+      <p><strong>Binary B:</strong></p>
+      <pre><span [innerHTML]="markedBinaryB"></span></pre>
+  
+      <p>Positions where the binaries differ: {{ differingPositions.join(', ') }}</p>
+    </div>
+  </div>
+  
