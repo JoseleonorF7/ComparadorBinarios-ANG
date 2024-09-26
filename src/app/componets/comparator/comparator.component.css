@@ -4,6 +4,7 @@
   padding: 20px; /* Espaciado interno */
   box-shadow: 0 0 10px rgba(0, 0, 0, 0.1); /* Sombra para darle profundidad */
   border-radius: 8px; /* Bordes redondeados */
+  background-color: #fff; /* Fondo blanco para contraste */
 }
 
 .form-group {
@@ -15,12 +16,14 @@ input.form-control {
   padding: 10px; /* Espaciado interno del input */
   border: 1px solid #ccc; /* Bordes del input */
   border-radius: 4px; /* Bordes redondeados del input */
+  box-sizing: border-box; /* Incluir el padding y el borde en el ancho total */
 }
 
 .btn {
   width: 100%; /* Botón ocupa todo el ancho disponible */
   padding: 10px; /* Espaciado interno del botón */
   font-size: 16px; /* Tamaño de la fuente */
+  cursor: pointer; /* Cambiar cursor a pointer */
 }
 
 .alert-danger {
@@ -29,4 +32,13 @@ input.form-control {
   padding: 10px;
   margin-top: 15px;
   border-radius: 5px;
+}
+
+pre {
+  white-space: pre-wrap; /* Permitir el ajuste de línea */
+  word-wrap: break-word; /* Permitir que las palabras largas se rompan */
+  background-color: #f8f9fa; /* Color de fondo suave para el área de salida */
+  padding: 10px; /* Espaciado interno */
+  border-radius: 4px; /* Bordes redondeados */
+  overflow-x: auto; /* Añadir barra de desplazamiento horizontal si es necesario */
 }
