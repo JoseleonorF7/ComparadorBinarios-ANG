@@ -14,8 +14,8 @@ export class ComparatorService {
 
   constructor(private http: HttpClient) { }
 
-
-  compareBinaries(binaryA: string, binaryB: string): Observable<any> {
-    return this.http.post<any>(this.apiUrl, { binaryA, binaryB });
+  compareBinaries(payload: { binaryA: string, binaryB: string }): Observable<any> {
+    return this.http.post<any>(this.apiUrl, payload); // Enviando el objeto directamente
   }
+  
 }

@@ -18,18 +18,28 @@ export class ComparatorComponent {
   errorMessage: string = ''; // Para manejar mensajes de error
   isBinaryAEditable: boolean = true;
   isBinaryBEditable: boolean = true;
+  successMessage: string = ''; // Mensaje para indicar que no hay diferencias
 
   // Predefinidos para los números binarios de 128 bits
-  predefinedBinaries: string[] = [
-    '0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000',
-    '1111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
-    '1010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010',
-    '1100110011001100110011001100110011001100110011001100110011001100110011001100110011001100110011001100',
-    '0011001100110011001100110011001100110011001100110011001100110011001100110011001100110011001100110011'
-  ];
+  predefinedBinaries = [
+    '00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000', // 32
+    
+    '11111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111', // 32
+    
+    '10101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010', // 32
+    
+    '11001100110011001100110011001100110011001100110011001100110011001100110011001100110011001100110011001100110011001100110011001100', // 32
+    
+    '00110011001100110011001100110011001100110011001100110011001100110011001100110011001100110011001100110011001100110011001100110011'  // 32
+];
+
+
 
   constructor(private binaryService: ComparatorService, private sanitizer: DomSanitizer) { }
 
+  formatBinary(binary: string): string {
+    return binary.match(/.{1,32}/g)?.join('<br/>') || binary;
+  }
   // Método para sanitizar HTML
   getSanitizedHTML(content: string): SafeHtml {
     return this.sanitizer.bypassSecurityTrustHtml(content);
@@ -54,22 +64,37 @@ export class ComparatorComponent {
   }
 
   compare(): void {
-    this.errorMessage = ''; // Resetea el mensaje de error antes de hacer la petición
+    this.errorMessage = ''; 
+    this.successMessage = ''; // Reinicia el mensaje de éxito
+    
+    const payload = {
+      binaryA: this.binaryA,
+      binaryB: this.binaryB
+    };
 
-    this.binaryService.compareBinaries(this.binaryA, this.binaryB)
+    this.binaryService.compareBinaries(payload)
       .subscribe({
         next: (result) => {
+          this.errorMessage = '';
           this.differingPositions = result.differingPositions;
-          this.markedBinaryA = this.getSanitizedHTML(this.highlightDifferences(this.binaryA));
-          this.markedBinaryB = this.getSanitizedHTML(this.highlightDifferences(this.binaryB));
+
+          // Mostrar mensaje si no hay diferencias
+          if (result.message) {
+            this.successMessage = result.message;
+          } else {
+            this.markedBinaryA = this.getSanitizedHTML(this.highlightDifferences(this.binaryA));
+            this.markedBinaryB = this.getSanitizedHTML(this.highlightDifferences(this.binaryB));
+          }
         },
         error: (error) => {
-          // Maneja el error devuelto por el backend
-          this.errorMessage = error.error.error || "An unknown error occurred.";
+          console.log("Error from backend:", error);
+          this.errorMessage = Array.isArray(error.error.errors) ? error.error.errors.join(' | ') : (error.error.error || "An unknown error occurred.");
         }
       });
   }
-
+  
+  
+  
   private highlightDifferences(binary: string): string {
     return binary.split('').map((bit, index) => {
       if (this.differingPositions.includes(index)) {

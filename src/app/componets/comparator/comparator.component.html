@@ -4,7 +4,7 @@
     <select id="binaryASelect" class="form-control" [(ngModel)]="selectedBinaryA" (change)="onBinaryAChange()">
       <option *ngFor="let binary of predefinedBinaries" [value]="binary">{{ binary }}</option>
     </select>
-    <input type="text" id="binaryAInput" class="form-control" [(ngModel)]="binaryA" (input)="onBinaryAInput()" [disabled]="!isBinaryAEditable">
+    <input type="text" id="binaryAInput" class="form-control" [(ngModel)]="binaryA" [disabled]="!isBinaryAEditable">
   </div>
 
   <div class="form-group">
@@ -12,17 +12,20 @@
     <select id="binaryBSelect" class="form-control" [(ngModel)]="selectedBinaryB" (change)="onBinaryBChange()">
       <option *ngFor="let binary of predefinedBinaries" [value]="binary">{{ binary }}</option>
     </select>
-    <input type="text" id="binaryBInput" class="form-control" [(ngModel)]="binaryB" (input)="onBinaryBInput()" [disabled]="!isBinaryBEditable">
+    <input type="text" id="binaryBInput" class="form-control" [(ngModel)]="binaryB" [disabled]="!isBinaryBEditable">
   </div>
 
   <button class="btn btn-primary" (click)="compare()">Compare</button>
 
-  <!-- Mostrar el mensaje de error si existe -->
   <div *ngIf="errorMessage" class="alert alert-danger">
     {{ errorMessage }}
   </div>
 
-  <div *ngIf="differingPositions.length > 0 && !errorMessage">
+  <div *ngIf="successMessage" class="alert alert-success">
+    {{ successMessage }}
+  </div>
+
+  <div *ngIf="differingPositions.length > 0 && !errorMessage && !successMessage">
     <p><strong>Binary A:</strong></p>
     <pre><span [innerHTML]="markedBinaryA"></span></pre>
 

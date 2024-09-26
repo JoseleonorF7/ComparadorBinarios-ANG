@@ -2,20 +2,21 @@
   max-width: 600px; /* Ancho máximo */
   margin: 0 auto; /* Centrar horizontalmente */
   padding: 20px; /* Espaciado interno */
-  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1); /* Sombra para darle profundidad */
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1); /* Sombra */
   border-radius: 8px; /* Bordes redondeados */
-  background-color: #fff; /* Fondo blanco para contraste */
+  background-color: #fff; /* Fondo blanco */
 }
 
 .form-group {
   margin-bottom: 15px; /* Espaciado entre los campos */
 }
 
-input.form-control {
+input.form-control,
+select.form-control {
   width: 100%; /* Tomar todo el ancho disponible */
-  padding: 10px; /* Espaciado interno del input */
+  padding: 10px; /* Espaciado interno */
   border: 1px solid #ccc; /* Bordes del input */
-  border-radius: 4px; /* Bordes redondeados del input */
+  border-radius: 4px; /* Bordes redondeados */
   box-sizing: border-box; /* Incluir el padding y el borde en el ancho total */
 }
 
@@ -26,12 +27,21 @@ input.form-control {
   cursor: pointer; /* Cambiar cursor a pointer */
 }
 
+.alert-danger,
+.alert-success {
+  padding: 10px; /* Espaciado interno */
+  margin-top: 15px; /* Margen superior */
+  border-radius: 5px; /* Bordes redondeados */
+}
+
 .alert-danger {
   color: white;
-  background-color: red;
-  padding: 10px;
-  margin-top: 15px;
-  border-radius: 5px;
+  background-color: red; /* Fondo rojo */
+}
+
+.alert-success {
+  background-color: #d4edda; /* Color de fondo verde claro */
+  color: #155724; /* Color del texto verde oscuro */
 }
 
 pre {
