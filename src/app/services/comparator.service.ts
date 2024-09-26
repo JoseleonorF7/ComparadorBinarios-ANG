@@ -10,6 +10,8 @@ export class ComparatorService {
 
   private apiUrl = 'http://localhost:8080/api/compare';
 
+
+
   constructor(private http: HttpClient) { }
 
 
