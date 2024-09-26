@@ -1,10 +1,32 @@
+.container {
+  max-width: 600px; /* Ancho máximo */
+  margin: 0 auto; /* Centrar horizontalmente */
+  padding: 20px; /* Espaciado interno */
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1); /* Sombra para darle profundidad */
+  border-radius: 8px; /* Bordes redondeados */
+}
 
-  
-  .alert-danger {
-    color: white;
-    background-color: red;
-    padding: 10px;
-    margin-top: 15px;
-    border-radius: 5px;
-  }
-  
+.form-group {
+  margin-bottom: 15px; /* Espaciado entre los campos */
+}
+
+input.form-control {
+  width: 100%; /* Tomar todo el ancho disponible */
+  padding: 10px; /* Espaciado interno del input */
+  border: 1px solid #ccc; /* Bordes del input */
+  border-radius: 4px; /* Bordes redondeados del input */
+}
+
+.btn {
+  width: 100%; /* Botón ocupa todo el ancho disponible */
+  padding: 10px; /* Espaciado interno del botón */
+  font-size: 16px; /* Tamaño de la fuente */
+}
+
+.alert-danger {
+  color: white;
+  background-color: red;
+  padding: 10px;
+  margin-top: 15px;
+  border-radius: 5px;
+}
