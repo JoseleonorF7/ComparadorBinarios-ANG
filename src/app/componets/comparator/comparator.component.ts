@@ -10,16 +10,47 @@ import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 export class ComparatorComponent {
   binaryA: string = '';
   binaryB: string = '';
+  selectedBinaryA: string = '';
+  selectedBinaryB: string = '';
   differingPositions: number[] = [];
   markedBinaryA: SafeHtml = '';
   markedBinaryB: SafeHtml = '';
   errorMessage: string = ''; // Para manejar mensajes de error
+  isBinaryAEditable: boolean = true;
+  isBinaryBEditable: boolean = true;
+
+  // Predefinidos para los números binarios de 128 bits
+  predefinedBinaries: string[] = [
+    '0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000',
+    '1111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+    '1010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010',
+    '1100110011001100110011001100110011001100110011001100110011001100110011001100110011001100110011001100',
+    '0011001100110011001100110011001100110011001100110011001100110011001100110011001100110011001100110011'
+  ];
 
   constructor(private binaryService: ComparatorService, private sanitizer: DomSanitizer) { }
 
   // Método para sanitizar HTML
   getSanitizedHTML(content: string): SafeHtml {
     return this.sanitizer.bypassSecurityTrustHtml(content);
+  }
+
+  onBinaryAChange() {
+    this.binaryA = this.selectedBinaryA; // Actualiza el valor del input
+    this.isBinaryAEditable = true; // Permite editar el input
+  }
+
+  onBinaryAInput() {
+    this.isBinaryAEditable = true; // Permite que el usuario siga editando
+  }
+
+  onBinaryBChange() {
+    this.binaryB = this.selectedBinaryB; // Actualiza el valor del input
+    this.isBinaryBEditable = true; // Permite editar el input
+  }
+
+  onBinaryBInput() {
+    this.isBinaryBEditable = true; // Permite que el usuario siga editando
   }
 
   compare(): void {

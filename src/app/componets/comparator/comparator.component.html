@@ -1,12 +1,18 @@
 <div class="container">
   <div class="form-group">
     <label for="binaryA">Binary A:</label>
-    <input type="text" id="binaryA" class="form-control" [(ngModel)]="binaryA">
+    <select id="binaryASelect" class="form-control" [(ngModel)]="selectedBinaryA" (change)="onBinaryAChange()">
+      <option *ngFor="let binary of predefinedBinaries" [value]="binary">{{ binary }}</option>
+    </select>
+    <input type="text" id="binaryAInput" class="form-control" [(ngModel)]="binaryA" (input)="onBinaryAInput()" [disabled]="!isBinaryAEditable">
   </div>
 
   <div class="form-group">
     <label for="binaryB">Binary B:</label>
-    <input type="text" id="binaryB" class="form-control" [(ngModel)]="binaryB">
+    <select id="binaryBSelect" class="form-control" [(ngModel)]="selectedBinaryB" (change)="onBinaryBChange()">
+      <option *ngFor="let binary of predefinedBinaries" [value]="binary">{{ binary }}</option>
+    </select>
+    <input type="text" id="binaryBInput" class="form-control" [(ngModel)]="binaryB" (input)="onBinaryBInput()" [disabled]="!isBinaryBEditable">
   </div>
 
   <button class="btn btn-primary" (click)="compare()">Compare</button>
