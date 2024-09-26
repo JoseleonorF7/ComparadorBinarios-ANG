@@ -1,4 +1,6 @@
 <div class="container">
+  
+
   <div class="form-group">
     <label for="binaryA">Binary A:</label>
     <select id="binaryASelect" class="form-control" [(ngModel)]="selectedBinaryA" (change)="onBinaryAChange()">
@@ -33,5 +35,13 @@
     <pre><span [innerHTML]="markedBinaryB"></span></pre>
 
     <p>Positions where the binaries differ: {{ differingPositions.join(', ') }}</p>
+  </div>
+
+  <div class="footer">
+    <p>&copy; 2024 [JoseFLeo]. Todos los derechos reservados.</p>
+  </div>
+
+  <div class="watermark">
+    <p>Hecho por [JoseFLeo]</p>
   </div>
 </div>

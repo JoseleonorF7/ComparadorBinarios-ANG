@@ -7,6 +7,27 @@
   background-color: #fff; /* Fondo blanco */
 }
 
+.header {
+  text-align: center; /* Centrar texto */
+  margin-bottom: 20px; /* Espaciado inferior */
+}
+
+.footer {
+  text-align: center; /* Centrar texto */
+  margin-top: 20px; /* Espaciado superior */
+  font-size: 12px; /* Tamaño de fuente del footer */
+}
+
+.watermark {
+  position: absolute; /* Posicionamiento absoluto */
+  bottom: 10px; /* Margen inferior */
+  right: 10px; /* Margen derecho */
+  opacity: 0.1; /* Opacidad baja */
+  font-size: 50px; /* Tamaño de fuente grande */
+  color: gray; /* Color gris */
+  pointer-events: none; /* Ignorar eventos del puntero */
+}
+
 .form-group {
   margin-bottom: 15px; /* Espaciado entre los campos */
 }
@@ -35,7 +56,7 @@ select.form-control {
 }
 
 .alert-danger {
-  color: white;
+  color: white; /* Color del texto */
   background-color: red; /* Fondo rojo */
 }
 
