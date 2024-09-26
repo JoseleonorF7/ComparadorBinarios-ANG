@@ -8,7 +8,7 @@ import { Observable } from 'rxjs';
 export class ComparatorService {
 
 
-  private apiUrl = 'http://comparadorbinarios-1.onrender.com/api/compare';
+  private apiUrl = 'http://localhost:8080/api/compare';
 
 
   constructor(private http: HttpClient) { }
