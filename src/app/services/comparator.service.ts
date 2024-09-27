@@ -9,7 +9,7 @@ export class ComparatorService {
 
 
   private apiUrl = 'http://localhost:8080/api/compare';
-  private apiUrl2= 'https://comparadorbinarios128bits.onrender.com/api/compare';
+  private apiUrl2= 'https://comparadorbinarios.onrender.com/api/compare';
 
 
 
