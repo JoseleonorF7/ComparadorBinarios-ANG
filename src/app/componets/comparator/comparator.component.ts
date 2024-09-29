@@ -64,6 +64,7 @@ export class ComparatorComponent {
   }
 
   compare(): void {
+    console.log("enrroo")
     this.errorMessage = ''; 
     this.successMessage = ''; // Reinicia el mensaje de éxito
     
