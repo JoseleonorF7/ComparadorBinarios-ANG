@@ -1,5 +1,4 @@
 import { Component } from '@angular/core';
-import { ComparatorService } from '../../services/comparator.service';
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 
 @Component({
@@ -22,24 +21,19 @@ export class ComparatorComponent {
 
   // Predefinidos para los números binarios de 128 bits
   predefinedBinaries = [
-    '00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000', // 32
-    
-    '11111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111', // 32
-    
-    '10101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010', // 32
-    
-    '11001100110011001100110011001100110011001100110011001100110011001100110011001100110011001100110011001100110011001100110011001100', // 32
-    
-    '00110011001100110011001100110011001100110011001100110011001100110011001100110011001100110011001100110011001100110011001100110011'  // 32
-];
+    '00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000',
+    '11111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111',
+    '10101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010',
+    '11001100110011001100110011001100110011001100110011001100110011001100110011001100110011001100110011001100110011001100110011001100',
+    '00110011001100110011001100110011001100110011001100110011001100110011001100110011001100110011001100110011001100110011001100110011'
+  ];
 
-
-
-  constructor(private binaryService: ComparatorService, private sanitizer: DomSanitizer) { }
+  constructor(private sanitizer: DomSanitizer) { }
 
   formatBinary(binary: string): string {
     return binary.match(/.{1,32}/g)?.join('<br/>') || binary;
   }
+
   // Método para sanitizar HTML
   getSanitizedHTML(content: string): SafeHtml {
     return this.sanitizer.bypassSecurityTrustHtml(content);
@@ -64,38 +58,42 @@ export class ComparatorComponent {
   }
 
   compare(): void {
-    console.log("enrroo")
     this.errorMessage = ''; 
     this.successMessage = ''; // Reinicia el mensaje de éxito
-    
-    const payload = {
-      binaryA: this.binaryA,
-      binaryB: this.binaryB
-    };
 
-    this.binaryService.compareBinaries(payload)
-      .subscribe({
-        next: (result) => {
-          this.errorMessage = '';
-          this.differingPositions = result.differingPositions;
+    // Validaciones de longitud
+    if (this.binaryA.length !== 128) {
+      this.errorMessage = `Binary A has ${this.binaryA.length} bits instead of 128.`;
+      return;
+    }
 
-          // Mostrar mensaje si no hay diferencias
-          if (result.message) {
-            this.successMessage = result.message;
-          } else {
-            this.markedBinaryA = this.getSanitizedHTML(this.highlightDifferences(this.binaryA));
-            this.markedBinaryB = this.getSanitizedHTML(this.highlightDifferences(this.binaryB));
-          }
-        },
-        error: (error) => {
-          console.log("Error from backend:", error);
-          this.errorMessage = Array.isArray(error.error.errors) ? error.error.errors.join(' | ') : (error.error.error || "An unknown error occurred.");
-        }
-      });
+    if (this.binaryB.length !== 128) {
+      this.errorMessage = `Binary B has ${this.binaryB.length} bits instead of 128.`;
+      return;
+    }
+
+    // Resetear las diferencias
+    this.differingPositions = [];
+
+    // Comparar los binarios y encontrar las posiciones donde difieren
+    for (let i = 0; i < 128; i++) {
+      if (this.binaryA.charAt(i) !== this.binaryB.charAt(i)) {
+        this.differingPositions.push(i);
+      }
+    }
+
+    // Mostrar mensaje si no hay diferencias
+    if (this.differingPositions.length === 0) {
+      this.successMessage = 'No differences found between the binaries.';
+      this.markedBinaryA = this.getSanitizedHTML(this.formatBinary(this.binaryA));
+      this.markedBinaryB = this.getSanitizedHTML(this.formatBinary(this.binaryB));
+    } else {
+      this.markedBinaryA = this.getSanitizedHTML(this.highlightDifferences(this.binaryA));
+      this.markedBinaryB = this.getSanitizedHTML(this.highlightDifferences(this.binaryB));
+    }
   }
-  
-  
-  
+
+  // Método para resaltar las diferencias
   private highlightDifferences(binary: string): string {
     return binary.split('').map((bit, index) => {
       if (this.differingPositions.includes(index)) {
