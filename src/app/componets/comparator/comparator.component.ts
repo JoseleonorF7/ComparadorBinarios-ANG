@@ -60,28 +60,40 @@ export class ComparatorComponent {
   compare(): void {
     this.errorMessage = ''; 
     this.successMessage = ''; // Reinicia el mensaje de éxito
-
+  
     // Validaciones de longitud
     if (this.binaryA.length !== 128) {
       this.errorMessage = `Binary A has ${this.binaryA.length} bits instead of 128.`;
       return;
     }
-
+  
     if (this.binaryB.length !== 128) {
       this.errorMessage = `Binary B has ${this.binaryB.length} bits instead of 128.`;
       return;
     }
-
+  
+    // Validación de caracteres binarios
+    const binaryPattern = /^[01]+$/;
+    if (!binaryPattern.test(this.binaryA)) {
+      this.errorMessage = 'Binary A contains invalid characters. Only 0 and 1 are allowed.';
+      return;
+    }
+  
+    if (!binaryPattern.test(this.binaryB)) {
+      this.errorMessage = 'Binary B contains invalid characters. Only 0 and 1 are allowed.';
+      return;
+    }
+  
     // Resetear las diferencias
     this.differingPositions = [];
-
+  
     // Comparar los binarios y encontrar las posiciones donde difieren
     for (let i = 0; i < 128; i++) {
       if (this.binaryA.charAt(i) !== this.binaryB.charAt(i)) {
         this.differingPositions.push(i);
       }
     }
-
+  
     // Mostrar mensaje si no hay diferencias
     if (this.differingPositions.length === 0) {
       this.successMessage = 'No differences found between the binaries.';
